@@ -22,6 +22,13 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # 3.x/4.x ships optional chaining/nullish coalescing in .cjs that Nuxt 2's webpack 4 cannot parse (PR #14)
+      - dependency-name: "date-fns"
+        update-types: ["version-update:semver-major"]
+      # 2.x removes libarchive.js/main.js and src/compressed-file paths imported by ComicReader.vue (PR #8)
+      - dependency-name: "libarchive.js"
+        update-types: ["version-update:semver-major"]
 
   # Native Android app
   - package-ecosystem: "gradle"
@@ -34,3 +41,16 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # 5.x requires compileSdk 37+ (project builds with compileSdk 35 and AGP 8.8.2; PR #20)
+      - dependency-name: "com.squareup.okhttp3:okhttp"
+        update-types: ["version-update:semver-major"]
+      # 2.x/3.x requires compileSdk 36+/37+ and AGP 8.9.1+ (PR #22)
+      - dependency-name: "com.anggrayudi:storage"
+        update-types: ["version-update:semver-major"]
+      # Gradle 9 removes Configuration.fileCollection(Spec), breaking kaptDebugKotlin on AGP 8.8.2 / Kotlin 2.0.0 (PR #19)
+      - dependency-name: "gradle-wrapper"
+        update-types: ["version-update:semver-major"]
+      # 2.20.0+ calls MethodHandle.invokeExact, which fails D8 dexing below Android API 26 (minSdkVersion is 24; PR #18)
+      - dependency-name: "com.fasterxml.jackson.module:jackson-module-kotlin"
+        versions: ["[2.20.0,)"]
